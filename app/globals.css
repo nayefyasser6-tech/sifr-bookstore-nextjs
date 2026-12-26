@@ -669,3 +669,11 @@ html{scrollbar-width:none;-ms-overflow-style:none}
 body{scrollbar-width:none;-ms-overflow-style:none}
 ::-webkit-scrollbar{width:0;height:0;display:none}
 *{scrollbar-width:none}
+
+/* simplification pass: text-only cards, cleaner spacing */
+.cat-num{display:block;font-family:Georgia,serif;font-size:15px;letter-spacing:3px;color:var(--gold);font-weight:700;margin-bottom:8px}
+.cat-card{padding:24px 12px;font-weight:800}
+.fav-btn{width:auto;height:34px;border-radius:999px;padding:0 14px;font-size:13px;font-weight:800}
+.fav-btn:hover{transform:none}
+.feature{padding:24px 22px}
+.newsletter::after{content:none}

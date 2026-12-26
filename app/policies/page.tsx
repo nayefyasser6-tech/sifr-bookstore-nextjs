@@ -7,9 +7,9 @@ import { PageHero, Reveal } from "@/components/ui";
 export default function PoliciesPage() {
   const { t } = useStore();
   const sections = [
-    { id: "shipping", icon: "✦", title: t.shipT, body: t.shipP },
-    { id: "returns", icon: "✦", title: t.retT, body: t.retP },
-    { id: "privacy", icon: "✦", title: t.privT, body: t.privP },
+    { id: "shipping", title: t.shipT, body: t.shipP },
+    { id: "returns", title: t.retT, body: t.retP },
+    { id: "privacy", title: t.privT, body: t.privP },
   ];
   const faqs = [
     [t.faq1q, t.faq1a], [t.faq2q, t.faq2a], [t.faq3q, t.faq3a],
@@ -26,7 +26,7 @@ export default function PoliciesPage() {
           {sections.map((s) => (
             <Reveal key={s.id}>
               <article id={s.id} className="panel info-body policy-block">
-                <h2 style={{ fontSize: 27, marginBottom: 10 }}>{s.icon} {s.title}</h2>
+                <h2 style={{ fontSize: 27, marginBottom: 10 }}>{s.title}</h2>
                 <p>{s.body}</p>
               </article>
             </Reveal>

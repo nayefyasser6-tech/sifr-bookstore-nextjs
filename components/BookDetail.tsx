@@ -80,7 +80,7 @@ export default function BookDetail({ book }: { book: Book }) {
                 <button
                   className={`btn btn-ghost${wished ? " wished" : ""}`}
                   onClick={() => toggleWish(book.id)}
-                >{wished ? "♥" : "♡"} {t.wishlist}</button>
+                >{wished ? t.savedFavShort : t.wishlist}</button>
               </div>
 
               <div className="reviews">
@@ -96,7 +96,7 @@ export default function BookDetail({ book }: { book: Book }) {
           </div>
 
           <div className="sec-head" style={{ marginTop: 64 }}>
-            <div><span className="kicker">✦ SIFR</span><h2>{t.related}</h2></div>
+            <div><span className="kicker">SIFR</span><h2>{t.related}</h2></div>
             <Link href="/shop" className="btn btn-ghost btn-sm">{t.viewAll} →</Link>
           </div>
           <div className="grid">

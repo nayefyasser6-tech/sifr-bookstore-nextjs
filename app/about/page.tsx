@@ -19,7 +19,7 @@ export default function AboutPage() {
           </Reveal>
           <Reveal>
             <div className="info-body" style={{ fontSize: 17 }}>
-              <span className="kicker">✦ SIFR BOOKS</span>
+              <span className="kicker">SIFR BOOKS</span>
               <h2 style={{ fontSize: 34, margin: "8px 0 16px" }}>{t.aboutTitle}</h2>
               <p>{t.aboutP1}</p>
               <p>{t.aboutP2}</p>
@@ -29,7 +29,7 @@ export default function AboutPage() {
                 <Link href="/contact" className="btn btn-ghost">{t.contact}</Link>
               </div>
               <div className="hero-stats">
-                <div><b>16</b><span>{t.statTitles}</span></div>
+                <div><b>30</b><span>{t.statTitles}</span></div>
                 <div><b>32k+</b><span>{t.statReaders}</span></div>
                 <div><b>★ 4.8</b><span>{t.statRating}</span></div>
               </div>

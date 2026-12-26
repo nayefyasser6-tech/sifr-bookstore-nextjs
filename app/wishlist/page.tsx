@@ -15,7 +15,6 @@ export default function WishlistPage() {
         <div className="container">
           {books.length === 0 ? (
             <div className="empty">
-              <span className="big-ic">♡</span>
               <h3>{t.wishlistEmpty}</h3>
               <p>{t.wishlistEmptySub}</p>
               <Link href="/shop" className="btn btn-primary">{t.browseBooks}</Link>

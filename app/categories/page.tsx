@@ -13,7 +13,7 @@ export default function CategoriesPage() {
       <section style={{ paddingTop: 36 }}>
         <div className="container">
           <div className="cat-grid">
-            {CATEGORIES.map((c) => {
+            {CATEGORIES.map((c, i) => {
               const books = BOOKS.filter((b) => b.category === c.key);
               return (
                 <Reveal key={c.key}>
@@ -21,7 +21,7 @@ export default function CategoriesPage() {
                     <div className="cat-covers" aria-hidden>
                       {books.slice(0, 3).map((b) => <Cover key={b.id} book={b} size="mini" />)}
                     </div>
-                    <span className="ic" aria-hidden>✦</span>
+                    <span className="cat-num" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
                     <h3>{c.name[lang]}</h3>
                     <p>{c.blurb[lang]}</p>
                     <span className="cat-count">{books.length} {t.titles} · {t.explore} →</span>

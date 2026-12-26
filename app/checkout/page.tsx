@@ -95,7 +95,6 @@ export default function CheckoutPage() {
         <div className="container">
           {cart.length === 0 ? (
             <div className="empty">
-              <span className="big-ic">✦</span>
               <h3>{t.cartEmpty}</h3>
               <p>{t.cartEmptySub}</p>
               <Link href="/shop" className="btn btn-primary">{t.browseBooks}</Link>
@@ -140,7 +139,7 @@ export default function CheckoutPage() {
                 </div>
                 {err && <div className="coupon-msg err" style={{ marginTop: 14 }}>{err}</div>}
                 <button className="btn btn-primary w-full" style={{ marginTop: 20 }} onClick={placeOrder}>
-                  ✓ {t.placeOrder}
+                  {t.placeOrder}
                 </button>
                 <Link href="/cart" className="back-link" style={{ display: "inline-block", marginTop: 14 }}>
                   {t.cartTitle}

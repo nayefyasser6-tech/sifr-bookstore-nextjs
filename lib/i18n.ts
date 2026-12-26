@@ -4,8 +4,8 @@ export const STR = {
   en: {
     brand: "SIFR", brandSub: "SIFR BOOKS",
     home: "Home", shop: "Shop", categories: "Categories", about: "About", contact: "Contact",
-    wishlist: "Wishlist", cart: "Cart", checkout: "Checkout", search: "Search",
-    heroEyebrow: "✦ A museum of stories, delivered to your door",
+    wishlist: "Wishlist", save: "Save", savedFavShort: "Saved", cart: "Cart", checkout: "Checkout", search: "Search",
+    heroEyebrow: "A museum of stories, delivered to your door",
     heroTitleA: "Books worthy of", heroTitleB: "your taste",
     heroLead: "From Orwell's 1984 to Atomic Habits — beloved world classics, science, history and children's tales in beautiful paperback and instant e-book editions.",
     browseBooks: "Browse the books", classics: "Timeless classics",
@@ -102,8 +102,8 @@ export const STR = {
   ar: {
     brand: "سِفر", brandSub: "SIFR BOOKS",
     home: "الرئيسية", shop: "المتجر", categories: "الأقسام", about: "من نحن", contact: "تواصل",
-    wishlist: "المفضلة", cart: "السلة", checkout: "إتمام الطلب", search: "بحث",
-    heroEyebrow: "✦ متحف من الحكايات يصل إلى بابك",
+    wishlist: "المفضلة", save: "حفظ", savedFavShort: "محفوظ", cart: "السلة", checkout: "إتمام الطلب", search: "بحث",
+    heroEyebrow: "متحف من الحكايات يصل إلى بابك",
     heroTitleA: "كتب تليق", heroTitleB: "بذائقتك",
     heroLead: "من «1984» لأورويل إلى «العادات الذرية» — كلاسيكيات عالمية محبوبة وعلوم وتاريخ وحكايات أطفال، بنسخ ورقية جميلة وإلكترونية فورية.",
     browseBooks: "تصفح الكتب", classics: "كلاسيكيات خالدة",

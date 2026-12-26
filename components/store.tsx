@@ -92,7 +92,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       return [...prev, { id: book.id, format, qty }];
     });
     setBump((b) => b + 1);
-    toast(`✓ «${book.title[lang]}» ${strings(lang).added}`);
+    toast(`«${book.title[lang]}» ${strings(lang).added}`);
   }, [lang, toast]);
 
   const setQty = useCallback((id: number, format: Format, qty: number) => {
@@ -108,7 +108,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const toggleWish = useCallback((id: number) => {
     setWishlist((prev) => {
       const has = prev.includes(id);
-      toast(has ? strings(lang).removedFav : `♥ ${strings(lang).savedFav}`);
+      toast(has ? strings(lang).removedFav : strings(lang).savedFav);
       return has ? prev.filter((x) => x !== id) : [...prev, id];
     });
   }, [lang, toast]);
@@ -125,7 +125,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     toggleLang: () => setLang((l) => (l === "en" ? "ar" : "en")),
     setLang,
     user,
-    login: (name, email) => { setUser({ name, email }); toast(`✓ ${strings(lang).loginOk}`); },
+    login: (name, email) => { setUser({ name, email }); toast(strings(lang).loginOk); },
     logout: () => { setUser(null); toast(strings(lang).loggedOut); },
     theme, toggleTheme: () => setTheme((th) => (th === "light" ? "dark" : "light")),
     cart, wishlist, coupon, setCoupon,

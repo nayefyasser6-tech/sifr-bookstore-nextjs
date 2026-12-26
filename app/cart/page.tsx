@@ -29,7 +29,6 @@ export default function CartPage() {
         <div className="container">
           {cart.length === 0 ? (
             <div className="empty">
-              <span className="big-ic">✦</span>
               <h3>{t.cartEmpty}</h3>
               <p>{t.cartEmptySub}</p>
               <Link href="/shop" className="btn btn-primary">{t.browseBooks}</Link>

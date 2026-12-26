@@ -61,7 +61,6 @@ function ShopInner() {
             <div className="field">
               <label htmlFor="q">{t.search}</label>
               <div className="search-wrap">
-                <span aria-hidden>⌕</span>
                 <input id="q" value={query} placeholder={t.searchPh} onChange={(e) => setQuery(e.target.value)} />
               </div>
             </div>
@@ -109,7 +108,6 @@ function ShopInner() {
 
           {results.length === 0 ? (
             <div className="empty">
-              <span className="big-ic" aria-hidden>✦</span>
               <h3>{t.noResults}</h3>
               <p>{t.noResultsSub}</p>
               <button className="btn btn-primary" onClick={clear}>{t.clearFilters}</button>

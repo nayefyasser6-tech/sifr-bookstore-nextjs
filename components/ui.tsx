@@ -29,7 +29,6 @@ export function Cover({ book, size = "" }: { book: Book; size?: string }) {
       <span className="spine" />
       <span className="frame" style={{ borderColor: accent, color: accent }} />
       <span className="c-cat" style={{ color: accent }}>{categoryName(book.category, lang)}</span>
-      <span className="orn" style={{ color: accent }}>❦</span>
       <span className="c-title">{book.title[lang]}</span>
       <span className="c-rule" style={{ background: accent }} />
       <span className="c-author">{book.author[lang]}</span>
@@ -49,7 +48,7 @@ export function BookCard({ book }: { book: Book }) {
         onClick={() => toggleWish(book.id)}
         aria-label={t.wishlist}
         title={t.wishlist}
-      >{wished ? "♥" : "♡"}</button>
+      >{wished ? t.savedFavShort : t.save}</button>
       <Link href={`/book/${book.slug}`} className="cover-wrap" aria-label={book.title[lang]}>
         <Cover book={book} />
       </Link>
@@ -240,8 +239,7 @@ export function Header() {
 }
 
 export function Footer() {
-  const { t, toast } = useStore();
-  const social = (name: string) => toast(`${name} · ${t.brandSub}`);
+  const { t } = useStore();
   return (
     <footer>
       <div className="container footer-in">
@@ -251,12 +249,6 @@ export function Footer() {
             <span><b>{t.brand}</b><small>{t.brandSub}</small></span>
           </Link>
           <p style={{ marginTop: 16 }}>{t.footerAbout}</p>
-          <div className="socials">
-            <button onClick={() => social("Instagram")} aria-label="Instagram">◎</button>
-            <button onClick={() => social("X")} aria-label="X">𝕏</button>
-            <button onClick={() => social("YouTube")} aria-label="YouTube">▶</button>
-            <button onClick={() => social("Goodreads")} aria-label="Goodreads">g</button>
-          </div>
         </div>
         <div>
           <h4>{t.footerShop}</h4>
@@ -291,7 +283,7 @@ export function Footer() {
       </div>
       <div className="container footer-bottom">
         <span>{t.rights}</span>
-        <span className="credit">✦ {t.credit}</span>
+        <span className="credit">{t.credit}</span>
       </div>
     </footer>
   );
