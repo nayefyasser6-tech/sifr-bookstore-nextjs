@@ -25,7 +25,7 @@ export default function AboutPage() {
               <p>{t.aboutP2}</p>
               <p>{t.aboutP3}</p>
               <div className="hero-cta">
-                <Link href="/shop" className="btn btn-primary">📖 {t.browseBooks}</Link>
+                <Link href="/shop" className="btn btn-primary">{t.browseBooks}</Link>
                 <Link href="/contact" className="btn btn-ghost">{t.contact}</Link>
               </div>
               <div className="hero-stats">

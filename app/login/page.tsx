@@ -35,7 +35,7 @@ function LoginForm() {
             <div className="panel">
               {user ? (
                 <>
-                  <h2 style={{ fontSize: 26, marginBottom: 10 }}>👤 {user.name}</h2>
+                  <h2 style={{ fontSize: 26, marginBottom: 10 }}>{user.name}</h2>
                   <p style={{ color: "var(--muted)", marginBottom: 18 }}>{user.email}</p>
                   <div className="hero-cta">
                     <Link href="/checkout" className="btn btn-primary">{t.checkout}</Link>
@@ -61,7 +61,7 @@ function LoginForm() {
                   </div>
                   {err && <div className="form-msg err" style={{ color: "var(--bad)" }}>{err}</div>}
                   <button className="btn btn-primary" style={{ marginTop: 16, width: "100%", justifyContent: "center" }} onClick={submit}>
-                    👤 {t.signIn}
+                    {t.signIn}
                   </button>
                   <p style={{ color: "var(--muted)", fontSize: 13.5, marginTop: 14 }}>{t.demoNote}</p>
                 </>
@@ -70,7 +70,7 @@ function LoginForm() {
           </Reveal>
           <Reveal>
             <div className="panel">
-              <h2 style={{ fontSize: 26, marginBottom: 10 }}>🛒 {t.guestTitle}</h2>
+              <h2 style={{ fontSize: 26, marginBottom: 10 }}>{t.guestTitle}</h2>
               <p style={{ color: "var(--muted)", marginBottom: 18 }}>{t.guestSub}</p>
               <Link href="/checkout" className="btn btn-ghost">{t.continueGuest}</Link>
               <p style={{ color: "var(--muted)", fontSize: 14, marginTop: 18 }}>

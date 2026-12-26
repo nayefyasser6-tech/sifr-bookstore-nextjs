@@ -66,7 +66,7 @@ export function BookCard({ book }: { book: Book }) {
           <small>{t.paperback} · {t.ebook} {money(ebookPrice(book))}</small>
         </div>
         <div className="card-actions">
-          <button className="btn btn-primary btn-sm" onClick={() => addToCart(book)}>🛒 {t.addToCart}</button>
+          <button className="btn btn-primary btn-sm" onClick={() => addToCart(book)}>{t.addToCart}</button>
           <Link href={`/book/${book.slug}`} className="btn btn-ghost btn-sm">{t.quickView}</Link>
         </div>
       </div>
@@ -97,8 +97,15 @@ const NAV = [
   { href: "/contact", key: "contact" },
 ] as const;
 
+const Ico = {
+  globe: (<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>),
+  moon: (<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg>),
+  sun: (<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>),
+  book: (<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 6c-1.8-1.6-4.2-2.4-8-2.4v14.8c3.8 0 6.2.8 8 2.4 1.8-1.6 4.2-2.4 8-2.4V3.6c-3.8 0-6.2.8-8 2.4z"/><path d="M12 6v14.8"/></svg>),
+};
+
 export function Header() {
-  const { t, lang, setLang, theme, toggleTheme, cartCount, wishlist, bump, user, logout } = useStore();
+  const { t, lang, setLang, theme, toggleTheme, cartCount, wishlist, user, logout } = useStore();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
@@ -125,9 +132,8 @@ export function Header() {
     <>
       <header>
         <div className="container header-in">
-          <button className="icon-btn burger" onClick={() => setOpen(true)} aria-label={t.menu} aria-expanded={open}>☰</button>
           <Link href="/" className="logo" aria-label={t.brand}>
-            <span className="logo-mark">📚</span>
+            <span className="logo-mark">{Ico.book}</span>
             <span><b>{t.brand}</b><small>{t.brandSub}</small></span>
           </Link>
           <nav className="main" aria-label="Main">
@@ -136,27 +142,18 @@ export function Header() {
                 {t[n.key]}
               </Link>
             ))}
+            <span className="nav-sep" aria-hidden />
+            <Link href="/wishlist" className={isActive("/wishlist") ? "nav-link active" : "nav-link"}>{t.wishlist}{wishlist.length > 0 ? ` (${wishlist.length})` : ""}</Link>
+            <Link href="/cart" className={isActive("/cart") ? "nav-link active" : "nav-link"}>{t.cart}{cartCount > 0 ? ` (${cartCount})` : ""}</Link>
+            {user ? (
+              <button className="nav-link nav-btn" onClick={logout}>{user.name} · {t.logout}</button>
+            ) : (
+              <Link href="/login" className={isActive("/login") ? "nav-link active" : "nav-link"}>{t.login}</Link>
+            )}
           </nav>
           <div className="header-actions">
-            <Link href="/shop" className="icon-btn hide-mobile" aria-label={t.search} title={t.search}>🔍</Link>
-            <button className="icon-btn" onClick={toggleTheme} aria-label={theme === "light" ? t.darkMode : t.lightMode} title={theme === "light" ? t.darkMode : t.lightMode}>
-              {theme === "light" ? "🌙" : "☀️"}
-            </button>
-            {user ? (
-              <button className="icon-btn hide-mobile" onClick={logout} aria-label={`${t.account}: ${user.name} — ${t.logout}`} title={`${user.name} — ${t.logout}`}>👤</button>
-            ) : (
-              <Link href="/login" className="icon-btn hide-mobile" aria-label={t.login} title={t.login}>👤</Link>
-            )}
-            <Link href="/wishlist" className="icon-btn" aria-label={t.wishlist} title={t.wishlist}>
-              {wishlist.length ? "♥" : "♡"}
-              {wishlist.length > 0 && <span className="count-badge">{wishlist.length}</span>}
-            </Link>
-            <Link href="/cart" className="icon-btn" aria-label={t.cart} title={t.cart}>
-              🛒
-              {cartCount > 0 && <span key={bump} className="count-badge bump">{cartCount}</span>}
-            </Link>
             <div className="lang-wrap" ref={langRef}>
-              <button className="icon-btn globe-btn" onClick={() => setLangOpen((o) => !o)} aria-label="Language / اللغة" aria-haspopup="menu" aria-expanded={langOpen}>🌐</button>
+              <button className="icon-btn globe-btn" onClick={() => setLangOpen((o) => !o)} aria-label="Language / اللغة" aria-haspopup="menu" aria-expanded={langOpen}>{Ico.globe}</button>
               {langOpen && (
                 <div className="lang-menu" role="menu">
                   <button role="menuitem" className={lang === "en" ? "on" : ""} onClick={() => { setLang("en"); setLangOpen(false); }}>
@@ -168,6 +165,12 @@ export function Header() {
                 </div>
               )}
             </div>
+            <button className="icon-btn" onClick={toggleTheme} aria-label={theme === "light" ? t.darkMode : t.lightMode} title={theme === "light" ? t.darkMode : t.lightMode}>
+              {theme === "light" ? Ico.moon : Ico.sun}
+            </button>
+            <button className="icon-btn burger" onClick={() => setOpen(true)} aria-label={t.menu} aria-expanded={open}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
           </div>
         </div>
       </header>
@@ -175,7 +178,7 @@ export function Header() {
       {open && <div className="drawer-overlay" onClick={() => setOpen(false)} aria-hidden />}
       <aside className={`drawer${open ? " open" : ""}`} aria-hidden={!open} aria-label={t.menu}>
         <div className="drawer-head">
-          <span className="logo"><span className="logo-mark">📚</span><span><b>{t.brand}</b><small>{t.brandSub}</small></span></span>
+          <span className="logo"><span className="logo-mark">{Ico.book}</span><span><b>{t.brand}</b><small>{t.brandSub}</small></span></span>
           <button className="icon-btn" onClick={() => setOpen(false)} aria-label={t.close}>✕</button>
         </div>
         <nav className="drawer-nav">
@@ -185,19 +188,19 @@ export function Header() {
           <h5>{t.categories}</h5>
           {CATEGORIES.map((c) => (
             <Link key={c.key} href={`/category/${c.key}`} className={pathname === `/category/${c.key}` ? "active" : ""} onClick={() => setOpen(false)}>
-              {c.icon} {c.name[lang]}
+              {c.name[lang]}
             </Link>
           ))}
           <h5>{t.account}</h5>
           {user ? (
-            <button className="drawer-btn" onClick={() => { logout(); setOpen(false); }}>👤 {user.name} — {t.logout}</button>
+            <button className="drawer-btn" onClick={() => { logout(); setOpen(false); }}>{user.name} — {t.logout}</button>
           ) : (
-            <Link href="/login" onClick={() => setOpen(false)}>👤 {t.login}</Link>
+            <Link href="/login" onClick={() => setOpen(false)}>{t.login}</Link>
           )}
-          <button className="drawer-btn" onClick={toggleTheme}>{theme === "light" ? "🌙" : "☀️"} {theme === "light" ? t.darkMode : t.lightMode}</button>
-          <Link href="/wishlist" onClick={() => setOpen(false)}>♥ {t.wishlist}</Link>
-          <Link href="/cart" onClick={() => setOpen(false)}>🛒 {t.cart}</Link>
-          <Link href="/checkout" onClick={() => setOpen(false)}>🧾 {t.checkout}</Link>
+          <button className="drawer-btn" onClick={toggleTheme}>{theme === "light" ? t.darkMode : t.lightMode}</button>
+          <Link href="/wishlist" onClick={() => setOpen(false)}>{t.wishlist}{wishlist.length > 0 ? ` (${wishlist.length})` : ""}</Link>
+          <Link href="/cart" onClick={() => setOpen(false)}>{t.cart}{cartCount > 0 ? ` (${cartCount})` : ""}</Link>
+          <Link href="/checkout" onClick={() => setOpen(false)}>{t.checkout}</Link>
           <h5>{t.footerHelp}</h5>
           <Link href="/shipping" onClick={() => setOpen(false)}>{t.shipTitle}</Link>
           <Link href="/returns" onClick={() => setOpen(false)}>{t.retTitle}</Link>
@@ -218,7 +221,7 @@ export function Footer() {
       <div className="container footer-in">
         <div>
           <Link href="/" className="logo footer-logo">
-            <span className="logo-mark">📚</span>
+            <span className="logo-mark">{Ico.book}</span>
             <span><b>{t.brand}</b><small>{t.brandSub}</small></span>
           </Link>
           <p style={{ marginTop: 16 }}>{t.footerAbout}</p>

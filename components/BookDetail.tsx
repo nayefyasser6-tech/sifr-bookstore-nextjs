@@ -59,11 +59,11 @@ export default function BookDetail({ book }: { book: Book }) {
               <h3 style={{ marginBottom: 4 }}>{t.chooseFormat}</h3>
               <div className="format-row">
                 <button className={`format-btn${format === "paper" ? " on" : ""}`} onClick={() => setFormat("paper")}>
-                  <b>📕 {t.paperback} · {money(book.price)}</b>
+                  <b>{t.paperback} · {money(book.price)}</b>
                   <span>{t.paperbackNote}</span>
                 </button>
                 <button className={`format-btn${format === "ebook" ? " on" : ""}`} onClick={() => setFormat("ebook")}>
-                  <b>📱 {t.ebook} · {money(ebookPrice(book))}</b>
+                  <b>{t.ebook} · {money(ebookPrice(book))}</b>
                   <span>{t.ebookNote}</span>
                 </button>
               </div>
@@ -75,7 +75,7 @@ export default function BookDetail({ book }: { book: Book }) {
                   <button onClick={() => setQty(Math.min(9, qty + 1))} aria-label="+">+</button>
                 </span>
                 <button className="btn btn-primary" onClick={() => addToCart(book, format, qty)}>
-                  🛒 {t.addToCart} · {money(price * qty)}
+                  {t.addToCart} · {money(price * qty)}
                 </button>
                 <button
                   className={`btn btn-ghost${wished ? " wished" : ""}`}

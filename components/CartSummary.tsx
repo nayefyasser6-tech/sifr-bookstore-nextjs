@@ -13,7 +13,7 @@ export default function CartSummary({ showCoupon = true }: { showCoupon?: boolea
       {showCoupon && subtotal > 0 && (
         <div className="ship-progress">
           <div className="ship-bar"><span style={{ width: `${pct}%` }} /></div>
-          <small>{away > 0 ? `${money(away)} ${t.freeShipAway}` : `🎉 ${t.freeShipGot}`}</small>
+          <small>{away > 0 ? `${money(away)} ${t.freeShipAway}` : `${t.freeShipGot}`}</small>
         </div>
       )}
       <div className="totals">

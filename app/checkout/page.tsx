@@ -95,7 +95,7 @@ export default function CheckoutPage() {
         <div className="container">
           {cart.length === 0 ? (
             <div className="empty">
-              <span className="big-ic">🛒</span>
+              <span className="big-ic">✦</span>
               <h3>{t.cartEmpty}</h3>
               <p>{t.cartEmptySub}</p>
               <Link href="/shop" className="btn btn-primary">{t.browseBooks}</Link>
@@ -104,10 +104,10 @@ export default function CheckoutPage() {
             <div className="cart-grid">
               <div className="panel">
                 {user ? (
-                  <p style={{ marginBottom: 18, fontWeight: 700 }}>👤 {user.name} · {user.email}</p>
+                  <p style={{ marginBottom: 18, fontWeight: 700 }}>{user.name} · {user.email}</p>
                 ) : (
                   <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center", marginBottom: 20 }}>
-                    <Link href="/login?next=/checkout" className="btn btn-ghost btn-sm">👤 {t.login}</Link>
+                    <Link href="/login?next=/checkout" className="btn btn-ghost btn-sm">{t.login}</Link>
                     <span style={{ color: "var(--muted)", fontWeight: 700 }}>{t.orWord} · {t.guestTitle}</span>
                   </div>
                 )}
@@ -132,10 +132,10 @@ export default function CheckoutPage() {
                 <h3 style={{ margin: "22px 0 10px" }}>{t.payCard} / {t.payCod}</h3>
                 <div className="pay-row">
                   <button className={`format-btn${pay === "card" ? " on" : ""}`} onClick={() => setPay("card")}>
-                    <b>💳 {t.payCard}</b><span>{t.payCardNote}</span>
+                    <b>{t.payCard}</b><span>{t.payCardNote}</span>
                   </button>
                   <button className={`format-btn${pay === "cod" ? " on" : ""}`} onClick={() => setPay("cod")}>
-                    <b>💵 {t.payCod}</b><span>{t.payCodNote}</span>
+                    <b>{t.payCod}</b><span>{t.payCodNote}</span>
                   </button>
                 </div>
                 {err && <div className="coupon-msg err" style={{ marginTop: 14 }}>{err}</div>}

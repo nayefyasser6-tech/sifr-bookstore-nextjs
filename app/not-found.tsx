@@ -9,7 +9,7 @@ export default function NotFound() {
     <section>
       <div className="container">
         <div className="empty">
-          <span className="big-ic">🧭</span>
+          <span className="big-ic">✦</span>
           <h2 style={{ fontSize: 32 }}>{t.notFound}</h2>
           <p>{t.notFoundSub}</p>
           <Link href="/" className="btn btn-primary">{t.backHome}</Link>

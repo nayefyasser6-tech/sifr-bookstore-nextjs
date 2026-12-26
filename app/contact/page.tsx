@@ -14,7 +14,7 @@ export default function ContactPage() {
   const send = () => {
     if (form.name.trim() && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()) && form.message.trim()) {
       setMsg({ ok: true, text: t.contactOk });
-      toast(`✉️ ${t.contactOk}`);
+      toast(`${t.contactOk}`);
       setForm({ name: "", email: "", subject: "", message: "" });
     } else {
       setMsg({ ok: false, text: t.contactErr });
@@ -47,7 +47,7 @@ export default function ContactPage() {
                 </div>
               </div>
               {msg && <div className={`form-msg ${msg.ok ? "ok" : "err"}`} style={{ color: msg.ok ? "var(--ok)" : "var(--bad)" }}>{msg.text}</div>}
-              <button className="btn btn-primary" style={{ marginTop: 16 }} onClick={send}>✉️ {t.send}</button>
+              <button className="btn btn-primary" style={{ marginTop: 16 }} onClick={send}>{t.send}</button>
             </div>
           </Reveal>
         </div>

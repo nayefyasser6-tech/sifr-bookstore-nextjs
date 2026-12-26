@@ -29,7 +29,7 @@ export default function CartPage() {
         <div className="container">
           {cart.length === 0 ? (
             <div className="empty">
-              <span className="big-ic">🛒</span>
+              <span className="big-ic">✦</span>
               <h3>{t.cartEmpty}</h3>
               <p>{t.cartEmptySub}</p>
               <Link href="/shop" className="btn btn-primary">{t.browseBooks}</Link>
@@ -48,7 +48,7 @@ export default function CartPage() {
                       </Link>
                       <div>
                         <Link href={`/book/${book.slug}`}><h4>{book.title[lang]}</h4></Link>
-                        <div className="fmt">{item.format === "ebook" ? `📱 ${t.ebook}` : `📕 ${t.paperback}`} · {book.author[lang]}</div>
+                        <div className="fmt">{item.format === "ebook" ? t.ebook : t.paperback} · {book.author[lang]}</div>
                         <span className="qty">
                           <button onClick={() => setQty(item.id, item.format, item.qty - 1)} aria-label="−">−</button>
                           <b>{item.qty}</b>

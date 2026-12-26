@@ -21,7 +21,7 @@ export default function CategoriesPage() {
                     <div className="cat-covers" aria-hidden>
                       {books.slice(0, 3).map((b) => <Cover key={b.id} book={b} size="mini" />)}
                     </div>
-                    <span className="ic">{c.icon}</span>
+                    <span className="ic" aria-hidden>✦</span>
                     <h3>{c.name[lang]}</h3>
                     <p>{c.blurb[lang]}</p>
                     <span className="cat-count">{books.length} {t.titles} · {t.explore} →</span>

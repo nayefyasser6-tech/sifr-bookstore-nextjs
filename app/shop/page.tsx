@@ -18,7 +18,10 @@ function ShopInner() {
   const [cat, setCat] = useState<CategoryKey | "all">(
     initialCat && CATEGORIES.some((c) => c.key === initialCat) ? initialCat : "all"
   );
+  const [minPrice, setMinPrice] = useState(0);
   const [maxPrice, setMaxPrice] = useState(40);
+  const [draftMin, setDraftMin] = useState("");
+  const [draftMax, setDraftMax] = useState("");
   const [minRating, setMinRating] = useState(0);
   const [sort, setSort] = useState<Sort>(
     initialSort && ["new", "rating", "priceAsc", "priceDesc"].includes(initialSort) ? initialSort : "rating"
@@ -28,7 +31,7 @@ function ShopInner() {
     const q = query.trim().toLowerCase();
     const list = BOOKS.filter((b) => {
       if (cat !== "all" && b.category !== cat) return false;
-      if (b.price > maxPrice) return false;
+      if (b.price < minPrice || b.price > maxPrice) return false;
       if (b.rating < minRating) return false;
       if (q) {
         const hay = `${b.title.en} ${b.title.ar} ${b.author.en} ${b.author.ar}`.toLowerCase();
@@ -42,9 +45,10 @@ function ShopInner() {
       case "priceDesc": return list.sort((a, b) => b.price - a.price);
       default: return list.sort((a, b) => b.rating - a.rating);
     }
-  }, [query, cat, maxPrice, minRating, sort]);
+  }, [query, cat, minPrice, maxPrice, minRating, sort]);
 
-  const clear = () => { setQuery(""); setCat("all"); setMaxPrice(40); setMinRating(0); setSort("rating"); };
+  const clear = () => { setQuery(""); setCat("all"); setMinPrice(0); setMaxPrice(40); setDraftMin(""); setDraftMax(""); setMinRating(0); setSort("rating"); };
+  const applyPrice = () => { const lo = draftMin === "" ? 0 : Math.max(0, Number(draftMin) || 0); const hi = draftMax === "" ? 40 : Math.max(lo, Number(draftMax) || 40); setMinPrice(lo); setMaxPrice(hi); };
 
   return (
     <>
@@ -55,7 +59,7 @@ function ShopInner() {
             <div className="field">
               <label htmlFor="q">{t.search}</label>
               <div className="search-wrap">
-                <span>🔍</span>
+                <span aria-hidden>⌕</span>
                 <input id="q" value={query} placeholder={t.searchPh} onChange={(e) => setQuery(e.target.value)} />
               </div>
             </div>
@@ -63,13 +67,19 @@ function ShopInner() {
               <label htmlFor="cat">{t.category}</label>
               <select id="cat" value={cat} onChange={(e) => setCat(e.target.value as CategoryKey | "all")}>
                 <option value="all">{t.allCats}</option>
-                {CATEGORIES.map((c) => <option key={c.key} value={c.key}>{c.icon} {c.name[lang]}</option>)}
+                {CATEGORIES.map((c) => <option key={c.key} value={c.key}>{c.name[lang]}</option>)}
               </select>
             </div>
-            <div className="field">
-              <label htmlFor="price">{t.maxPrice}: ${maxPrice}</label>
-              <input id="price" type="range" min={10} max={40} step={1} value={maxPrice}
-                onChange={(e) => setMaxPrice(Number(e.target.value))} />
+            <div className="field price-field">
+              <label htmlFor="price-min">{t.priceRange}</label>
+              <div className="price-inputs">
+                <input id="price-min" type="number" min={0} inputMode="numeric" placeholder={t.from} value={draftMin}
+                  onChange={(e) => setDraftMin(e.target.value)} onKeyDown={(e) => e.key === "Enter" && applyPrice()} />
+                <span aria-hidden>–</span>
+                <input id="price-max" type="number" min={0} inputMode="numeric" placeholder={t.to} value={draftMax} aria-label={t.maxPrice}
+                  onChange={(e) => setDraftMax(e.target.value)} onKeyDown={(e) => e.key === "Enter" && applyPrice()} />
+                <button type="button" className="price-apply" onClick={applyPrice}>{t.apply}</button>
+              </div>
             </div>
             <div className="field">
               <label htmlFor="rating">{t.minRating}</label>
@@ -97,7 +107,7 @@ function ShopInner() {
 
           {results.length === 0 ? (
             <div className="empty">
-              <span className="big-ic">📭</span>
+              <span className="big-ic" aria-hidden>✦</span>
               <h3>{t.noResults}</h3>
               <p>{t.noResultsSub}</p>
               <button className="btn btn-primary" onClick={clear}>{t.clearFilters}</button>
