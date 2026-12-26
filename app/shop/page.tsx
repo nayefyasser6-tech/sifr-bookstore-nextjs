@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { BOOKS, CATEGORIES, type CategoryKey } from "@/lib/books";
 import { useStore } from "@/components/store";
@@ -15,6 +15,8 @@ function ShopInner() {
   const initialSort = params.get("sort") as Sort | null;
 
   const [query, setQuery] = useState(params.get("q") ?? "");
+  const qParam = params.get("q");
+  useEffect(() => { if (qParam !== null) setQuery(qParam); }, [qParam]);
   const [cat, setCat] = useState<CategoryKey | "all">(
     initialCat && CATEGORIES.some((c) => c.key === initialCat) ? initialCat : "all"
   );

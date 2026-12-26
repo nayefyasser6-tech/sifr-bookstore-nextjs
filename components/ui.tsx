@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CATEGORIES, categoryName, ebookPrice, money, type Book } from "@/lib/books";
 import { useStore } from "./store";
@@ -109,9 +109,24 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [drawerQuery, setDrawerQuery] = useState("");
+  const router = useRouter();
+  const lastY = useRef(0);
   const langRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { setOpen(false); setLangOpen(false); }, [pathname]);
+  useEffect(() => { setOpen(false); setLangOpen(false); setHidden(false); lastY.current = 0; }, [pathname]);
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (open || langOpen || y < 90) setHidden(false);
+      else if (y > lastY.current + 6) setHidden(true);
+      else if (y < lastY.current - 6) setHidden(false);
+      lastY.current = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [open, langOpen]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
@@ -130,7 +145,7 @@ export function Header() {
 
   return (
     <>
-      <header>
+      <header className={hidden ? "header-hidden" : ""}>
         <div className="container header-in">
           <Link href="/" className="logo" aria-label={t.brand}>
             <span className="logo-mark">{Ico.book}</span>
@@ -152,7 +167,7 @@ export function Header() {
             )}
           </nav>
           <div className="header-actions">
-            <div className="lang-wrap" ref={langRef}>
+            <div className="lang-wrap desktop-only" ref={langRef}>
               <button className="icon-btn globe-btn" onClick={() => setLangOpen((o) => !o)} aria-label="Language / اللغة" aria-haspopup="menu" aria-expanded={langOpen}>{Ico.globe}</button>
               {langOpen && (
                 <div className="lang-menu" role="menu">
@@ -165,7 +180,7 @@ export function Header() {
                 </div>
               )}
             </div>
-            <button className="icon-btn" onClick={toggleTheme} aria-label={theme === "light" ? t.darkMode : t.lightMode} title={theme === "light" ? t.darkMode : t.lightMode}>
+            <button className="icon-btn desktop-only" onClick={toggleTheme} aria-label={theme === "light" ? t.darkMode : t.lightMode} title={theme === "light" ? t.darkMode : t.lightMode}>
               {theme === "light" ? Ico.moon : Ico.sun}
             </button>
             <button className="icon-btn burger" onClick={() => setOpen(true)} aria-label={t.menu} aria-expanded={open}>
@@ -182,6 +197,18 @@ export function Header() {
           <button className="icon-btn" onClick={() => setOpen(false)} aria-label={t.close}>✕</button>
         </div>
         <nav className="drawer-nav">
+          <form className="drawer-search" onSubmit={(e) => { e.preventDefault(); setOpen(false); router.push(`/shop?q=${encodeURIComponent(drawerQuery.trim())}`); }}>
+            <input value={drawerQuery} onChange={(e) => setDrawerQuery(e.target.value)} placeholder={t.searchPh} aria-label={t.search} />
+            <button type="submit" aria-label={t.search}>{t.search}</button>
+          </form>
+          <div className="drawer-tools">
+            <span className="drawer-tools-ico" aria-hidden>{Ico.globe}</span>
+            <button className={lang === "en" ? "on" : ""} onClick={() => setLang("en")}>English{lang === "en" ? " ✓" : ""}</button>
+            <button className={lang === "ar" ? "on" : ""} onClick={() => setLang("ar")}>العربية{lang === "ar" ? " ✓" : ""}</button>
+            <button className="drawer-theme" onClick={toggleTheme} aria-label={theme === "light" ? t.darkMode : t.lightMode}>
+              {theme === "light" ? Ico.moon : Ico.sun}<span>{theme === "light" ? t.darkMode : t.lightMode}</span>
+            </button>
+          </div>
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className={isActive(n.href) ? "active" : ""} onClick={() => setOpen(false)}>{t[n.key]}</Link>
           ))}
@@ -197,7 +224,6 @@ export function Header() {
           ) : (
             <Link href="/login" onClick={() => setOpen(false)}>{t.login}</Link>
           )}
-          <button className="drawer-btn" onClick={toggleTheme}>{theme === "light" ? t.darkMode : t.lightMode}</button>
           <Link href="/wishlist" onClick={() => setOpen(false)}>{t.wishlist}{wishlist.length > 0 ? ` (${wishlist.length})` : ""}</Link>
           <Link href="/cart" onClick={() => setOpen(false)}>{t.cart}{cartCount > 0 ? ` (${cartCount})` : ""}</Link>
           <Link href="/checkout" onClick={() => setOpen(false)}>{t.checkout}</Link>

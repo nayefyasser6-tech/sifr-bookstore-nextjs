@@ -36,7 +36,7 @@ export default function HomePage() {
               <Link href="/category/fiction" className="btn btn-ghost">{t.classics}</Link>
             </div>
             <div className="hero-stats">
-              <div><b>16</b><span>{t.statTitles}</span></div>
+              <div><b>30</b><span>{t.statTitles}</span></div>
               <div><b>32k+</b><span>{t.statReaders}</span></div>
               <div><b>★ 4.8</b><span>{t.statRating}</span></div>
               <div><b>24h</b><span>{t.statShip}</span></div>
