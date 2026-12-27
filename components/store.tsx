@@ -53,7 +53,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
-    setLang(load<Lang>("sifr-lang", "en"));
+    // Language always starts in English on a new visit; Arabic is session-only.
+    try { localStorage.removeItem("sifr-lang"); } catch { /* ignore */ }
     setTheme(load<"light" | "dark">("sifr-theme", "light"));
     setCart(load<CartItem[]>("sifr-cart", []));
     setWishlist(load<number[]>("sifr-wishlist", []));
@@ -64,7 +65,6 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    localStorage.setItem("sifr-lang", JSON.stringify(lang));
   }, [lang]);
 
   useEffect(() => {
